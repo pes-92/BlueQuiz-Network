@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Title Network Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="app-title"></h1>
+    <p id="app-intro"></p>
+    <div class="progress-wrap">
+      <span id="progress-text">0 / 5 완료</span>
+      <button id="reset-btn" type="button">처음부터</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="network"></div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal-close" type="button">닫기</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
