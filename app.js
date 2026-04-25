@@ -224,12 +224,18 @@ function getResponsiveRadius(baseRadius) {
 function handleNodeClick(node) {
   if (node.kind === "core") {
     if (!isCoreUnlocked()) {
-      openMessageModal("아직 비활성 상태예요", "모든 퀴즈 5개를 맞히면 핵심 요소가 파란색으로 활성화됩니다.");
+      openMessageModal("연결이 완성되지 않았습니다.", "모든 퀴즈를 풀어 연결을 완성하면 버튼이 파란색이 됩니다. 모든 퀴즈를 해결해보세요!");
       return;
     }
     openFinalModal();
     return;
   }
+
+function isSolvedConditionMet(requiredIds = []) {
+  return requiredIds.every((quizId) =>
+    state.progress.solvedQuizIds.includes(quizId)
+  );
+}
 
   if (node.kind === "info") {
     markInfoAsRead(node.id);
